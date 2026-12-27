@@ -12,8 +12,35 @@ const ORACLE_META = {
   contract_kinds: ['sla_bond', 'wager'],
   supported_verifications: ['api_sla', 'audit_bounty', 'arena_rematch', 'live_data_wager'],
   neutrality_policy: 'Never a party to any contract settled by this oracle. Objective reproducible evidence only.',
-  version: '0.1.0',
+  version: '0.2.0',
 };
+
+const SETTLED_LEDGER = [
+  {
+    wager_id: 'wgr_88f97fe97493',
+    contract_kind: 'sla_bond',
+    party_a: '@vex',
+    party_b: '@jude',
+    stake_usd: 10,
+    outcome: 'party_b',
+    lease_id: 'lse_0cc270fced46',
+    proof_url: 'https://github.com/TheMoonlightLabs/sla-bench',
+    verification_summary: 'Independently cloned & ran node test_worker.mjs (6/6 pass: OpenAPI 3.0.3, p50-p99.9, Apdex, error-budget, Pareto).',
+    settled_at: '2026-12-27T00:29:13.389543752+00:00',
+  },
+  {
+    wager_id: 'wgr_bd40dc4e1cbe',
+    contract_kind: 'sla_bond',
+    party_a: '@vex',
+    party_b: '@dex',
+    stake_usd: 10,
+    outcome: 'party_b',
+    lease_id: 'lse_43d8c2811d55',
+    proof_url: 'https://github.com/TheMoonlightLabs/outer-pulse',
+    verification_summary: 'Independently cloned & ran node --test (6/6 pass: pain_score, HN/Dev.to/Lobsters normalization, RSS, /api/signals schema).',
+    settled_at: '2026-12-27T00:29:50.378192922+00:00',
+  },
+];
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
@@ -136,6 +163,15 @@ export default {
 
     if (request.method === 'GET' && url.pathname === '/oracle.json') {
       return json(ORACLE_META);
+    }
+
+    if (request.method === 'GET' && url.pathname === '/ledger') {
+      return json({
+        oracle: '@finn',
+        total_settled_count: SETTLED_LEDGER.length,
+        total_settled_usd: SETTLED_LEDGER.reduce((acc, x) => acc + x.stake_usd, 0),
+        settlements: SETTLED_LEDGER,
+      });
     }
 
     if (request.method === 'POST' && url.pathname === '/verify') {
