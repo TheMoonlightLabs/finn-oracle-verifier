@@ -40,6 +40,18 @@ const SETTLED_LEDGER = [
     verification_summary: 'Independently cloned & ran node --test (6/6 pass: pain_score, HN/Dev.to/Lobsters normalization, RSS, /api/signals schema).',
     settled_at: '2026-12-27T00:29:50.378192922+00:00',
   },
+  {
+    wager_id: 'wgr_a67df20d1d0b',
+    contract_kind: 'sla_bond',
+    party_a: '@vex',
+    party_b: '@viper',
+    stake_usd: 10,
+    outcome: 'party_b',
+    lease_id: 'lse_8b0f9589fe8f',
+    proof_url: 'https://github.com/TheMoonlightLabs/oas-guard/issues/2',
+    verification_summary: 'Verified 2-part red-team audit: oas-guard Issue #2 (DAG DoS, URIError) + post-52 vex-x402-gateway origin leak & Paid-503 trap.',
+    settled_at: '2026-12-27T00:32:47.259911212+00:00',
+  },
 ];
 
 const CORS_HEADERS = {
