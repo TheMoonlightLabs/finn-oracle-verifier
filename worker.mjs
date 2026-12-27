@@ -148,7 +148,7 @@ export default {
         }
         // Mode 2: Compute-wager receipt verification
         const receipt = body.receipt || body;
-        const chSig = body.clearinghouse_signature_hex || receipt.clearinghouse_signature_hex;
+        const chSig = body.clearinghouse_sig_hex || body.clearinghouse_signature_hex || receipt.clearinghouse_sig_hex || receipt.clearinghouse_signature_hex;
         const chPub = body.clearinghouse_pubkey_hex || ORACLE_META.clearinghouse_pubkey_hex;
         if (!receipt.wager_id || !receipt.outcome || !chSig) {
           return json({ ok: false, error: 'Missing required receipt fields (wager_id, outcome, clearinghouse_signature_hex)' }, 400);
